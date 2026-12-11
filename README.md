@@ -4,7 +4,7 @@
 
 `baton-newrelic` is a connector for NewRelic built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the NewRelic GraphQL API, NerdGraph, to sync data about organizations, roles, groups and users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -27,13 +27,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_APIKEY=apikey public.ecr.aws/conductorone/baton-newrelic:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-newrelic/cmd/baton-newrelic@main
 
 BATON_APIKEY=apikey baton-newrelic
